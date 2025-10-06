@@ -8,9 +8,6 @@ export default function useUsers() {
 
     useEffect(() => {
         fetch('https://jsonplaceholder.typicode.com/users')
-            .finally(
-                setLoading(false)
-            )
             .then(response => response.json())
             .then(data => {
                 setUsers(data);
@@ -18,6 +15,8 @@ export default function useUsers() {
             .catch(err => {
                 setError(err.message);
             })
+            .finally( () => setLoading(false)
+            )
     }, [])
 
     return { users, loading, error }
