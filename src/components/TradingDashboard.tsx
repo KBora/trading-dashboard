@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, CSSProperties } from 'react';
 import TradeTable from './TradeTable';
 import Statistics from './Statistics';
+import { Trade, ConnectionStatus } from '../types/trade';
 
 const WS_URL = 'ws://localhost:8080';
 const MAX_TRADES = 1000; // Keep last 1000 trades in memory
@@ -15,9 +16,9 @@ const MAX_TRADES = 1000; // Keep last 1000 trades in memory
  */
 function TradingDashboard() {
   // State management (like Angular component properties)
-  const [trades, setTrades] = useState([]);
-  const [connectionStatus, setConnectionStatus] = useState('disconnected');
-  const [filterSymbol, setFilterSymbol] = useState('');
+  const [trades, setTrades] = useState<Trade[]>([]);
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionStatus>('disconnected');
+  const [filterSymbol, setFilterSymbol] = useState<string>('');
 
   /**
    * WebSocket Connection Setup
@@ -33,8 +34,8 @@ function TradingDashboard() {
       setConnectionStatus('connected');
     };
 
-    ws.onmessage = (event) => {
-      const newTrade = JSON.parse(event.data);
+    ws.onmessage = (event: MessageEvent) => {
+      const newTrade: Trade = JSON.parse(event.data);
 
       // Performance pattern: Functional state update
       // Keep only last MAX_TRADES to prevent memory bloat
@@ -44,7 +45,7 @@ function TradingDashboard() {
       });
     };
 
-    ws.onerror = (error) => {
+    ws.onerror = (error: Event) => {
       console.error('❌ WebSocket error:', error);
       setConnectionStatus('error');
     };
@@ -78,14 +79,14 @@ function TradingDashboard() {
    * Get unique symbols for filter dropdown
    */
   const availableSymbols = useMemo(() => {
-    const symbols = [...new Set(trades.map(t => t.symbol))];
+    const symbols = Array.from(new Set(trades.map(t => t.symbol)));
     return symbols.sort();
   }, [trades]);
 
   /**
    * Connection status indicator
    */
-  const getStatusColor = () => {
+  const getStatusColor = (): string => {
     switch (connectionStatus) {
       case 'connected': return '#22c55e';
       case 'disconnected': return '#ef4444';
@@ -144,8 +145,23 @@ function TradingDashboard() {
   );
 }
 
+interface Styles {
+  container: CSSProperties;
+  header: CSSProperties;
+  title: CSSProperties;
+  statusBar: CSSProperties;
+  statusIndicator: CSSProperties;
+  statusText: CSSProperties;
+  controls: CSSProperties;
+  filterGroup: CSSProperties;
+  label: CSSProperties;
+  select: CSSProperties;
+  clearButton: CSSProperties;
+  info: CSSProperties;
+}
+
 // Inline styles for simplicity (in production, use CSS modules or styled-components)
-const styles = {
+const styles: Styles = {
   container: {
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     padding: '20px',

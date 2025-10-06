@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import { useMemo, CSSProperties } from 'react';
+import { Trade } from '../types/trade';
 
 /**
  * TradeTable Component
@@ -13,7 +14,12 @@ import React, { useMemo } from 'react';
  * Note: For production with 1000+ rows, use react-window library
  * This simplified version demonstrates core concepts
  */
-function TradeTable({ trades }) {
+
+interface TradeTableProps {
+  trades: Trade[];
+}
+
+function TradeTable({ trades }: TradeTableProps) {
   /**
    * Limit displayed trades for performance
    * In production: Use react-window's FixedSizeList for true virtualization
@@ -25,14 +31,14 @@ function TradeTable({ trades }) {
   /**
    * Format price with 2 decimals
    */
-  const formatPrice = (price) => {
+  const formatPrice = (price: number): string => {
     return `$${price.toFixed(2)}`;
   };
 
   /**
    * Format timestamp to readable time
    */
-  const formatTime = (timestamp) => {
+  const formatTime = (timestamp: number): string => {
     const date = new Date(timestamp);
     return date.toLocaleTimeString('en-US', {
       hour: '2-digit',
@@ -45,14 +51,14 @@ function TradeTable({ trades }) {
   /**
    * Format volume with thousands separator
    */
-  const formatVolume = (volume) => {
+  const formatVolume = (volume: number): string => {
     return volume.toLocaleString('en-US');
   };
 
   /**
    * Get color for buy/sell side
    */
-  const getSideColor = (side) => {
+  const getSideColor = (side: 'BUY' | 'SELL'): string => {
     return side === 'BUY' ? '#22c55e' : '#ef4444';
   };
 
@@ -131,7 +137,24 @@ function TradeTable({ trades }) {
   );
 }
 
-const styles = {
+interface Styles {
+  container: CSSProperties;
+  tableHeader: CSSProperties;
+  tableTitle: CSSProperties;
+  limitNote: CSSProperties;
+  emptyState: CSSProperties;
+  tableWrapper: CSSProperties;
+  table: CSSProperties;
+  headerRow: CSSProperties;
+  th: CSSProperties;
+  row: CSSProperties;
+  td: CSSProperties;
+  timeCell: CSSProperties;
+  symbolCell: CSSProperties;
+  sideCell: CSSProperties;
+}
+
+const styles: Styles = {
   container: {
     marginTop: '20px',
   },

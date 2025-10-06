@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import { useMemo, CSSProperties } from 'react';
+import { Trade, TradeStatistics } from '../types/trade';
 
 /**
  * Statistics Component
@@ -10,7 +11,12 @@ import React, { useMemo } from 'react';
  * - Derived state (computed from props)
  * - Performance optimization for live data
  */
-function Statistics({ trades }) {
+
+interface StatisticsProps {
+  trades: Trade[];
+}
+
+function Statistics({ trades }: StatisticsProps) {
   /**
    * Calculate statistics using useMemo
    * This prevents recalculation on every render
@@ -18,7 +24,7 @@ function Statistics({ trades }) {
    *
    * Similar to Angular: computed properties or pipe transforms
    */
-  const stats = useMemo(() => {
+  const stats: TradeStatistics = useMemo(() => {
     if (trades.length === 0) {
       return {
         totalTrades: 0,
@@ -38,7 +44,7 @@ function Statistics({ trades }) {
     let priceSum = 0;
     let buyCount = 0;
     let sellCount = 0;
-    const symbolCounts = {};
+    const symbolCounts: Record<string, number> = {};
 
     trades.forEach(trade => {
       totalVolume += trade.volume;
@@ -73,7 +79,7 @@ function Statistics({ trades }) {
   /**
    * Format large numbers with abbreviations
    */
-  const formatLargeNumber = (num) => {
+  const formatLargeNumber = (num: number): string => {
     if (num >= 1000000) {
       return `${(num / 1000000).toFixed(2)}M`;
     }
@@ -86,7 +92,7 @@ function Statistics({ trades }) {
   /**
    * Format currency
    */
-  const formatCurrency = (num) => {
+  const formatCurrency = (num: number): string => {
     return `$${formatLargeNumber(num)}`;
   };
 
@@ -156,7 +162,17 @@ function Statistics({ trades }) {
   );
 }
 
-const styles = {
+interface Styles {
+  container: CSSProperties;
+  grid: CSSProperties;
+  statCard: CSSProperties;
+  highlightCard: CSSProperties;
+  statLabel: CSSProperties;
+  statValue: CSSProperties;
+  subValue: CSSProperties;
+}
+
+const styles: Styles = {
   container: {
     marginBottom: '20px',
   },
